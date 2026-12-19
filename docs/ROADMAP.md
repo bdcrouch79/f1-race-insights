@@ -69,3 +69,15 @@ storage, changing DNS, creating or changing secrets, enabling public email autom
 AI-generated analysis, publishing a historical-coverage claim that can't be verified, replacing the
 Python engine, adding authentication or payments, and any material trademark or data-licensing
 assumption. None of these should be started from this roadmap alone.
+
+
+## 2026-12-19 — Owner-directed off-season revival (deferred)
+
+Bryan explicitly wants to bring **F1 Race Insights / RaceIQ** back to life now that the season is over, but **not immediately**. Preserve the existing repository, Python/FastF1 analysis engine, evidence-backed data artifacts, social-content engine, Cloudflare `raceiq-web` Worker/domain, and Crouch Development portfolio references. This is an intent/roadmap checkpoint, not a new build, launch authorization, or change to current portfolio priority.
+
+Potential directions to revisit with Bryan when he returns:
+- End-of-season intelligence: review the completed 2026 season data availability and quality, then explore evidence-backed season stories, driver/team comparisons, pivotal races, pace/consistency trends, and shareable visual recaps.
+- Build on the existing 20-race library and claim-traceable social-content engine rather than starting over.
+- Explore an optional AI-assisted plain-language interpretation layer that cites computed evidence, never invents race metrics; only after specific authorization, data and quality checks, and spend controls.
+
+Resume by re-verifying the current site, data coverage, and growth/analytics baseline; select a small coherent feature and agree scope before building. No AI calls, paid infrastructure, deployment, data regeneration, publication or feature implementation authorized by this entry. Existing methodology and licensing guardrails remain in force.
