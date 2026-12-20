@@ -5,9 +5,6 @@ const nextConfig: NextConfig = {
   // Required by @opennextjs/cloudflare -- without this, its build step
   // can't find .next/standalone and fails outright (verified locally).
   output: "standalone",
-  eslint: {
-    dirs: ["app", "components", "lib", "tests"],
-  },
   // RaceIQ's race data (and the Crouch Development mark used by the OG
   // image route) are bundled at build time by scripts/build-data.mjs
   // into apps/web/data/*.json and imported statically by lib/raceData.ts,
