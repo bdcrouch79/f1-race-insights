@@ -1,0 +1,320 @@
+{
+  "source": "independently-authored-fictional-v1",
+  "mode": "offline_scripted_selection",
+  "model_used": false,
+  "cases": [
+    {
+      "case": "B01",
+      "event": "fictional-aurora",
+      "audience": "overview",
+      "focus": "pace",
+      "status": "previewed",
+      "reason": "none",
+      "candidate": {
+        "schema_version": 1,
+        "policy_version": "raceiq-brief-v1",
+        "generation_mode": "offline_scripted_selection",
+        "model_used": false,
+        "publication_status": "not_approved_for_publication",
+        "candidate_key": "2e7de1d66abb02d973c126831eb30c19caf0a51a3aa22aa3e3b2c667bfba0073",
+        "provenance": {
+          "source": "independently-authored-fictional-v1",
+          "event": "fictional-aurora"
+        },
+        "event_label": "FICTIONAL fictional-aurora",
+        "selection": {
+          "audience": "overview",
+          "event": "fictional-aurora",
+          "selected_fact_ids": [
+            "fictional-aurora-pace-headline",
+            "fictional-aurora-consistency-headline",
+            "fictional-aurora-closing-headline"
+          ]
+        },
+        "facts": [
+          {
+            "id": "fictional-aurora-pace-headline",
+            "kind": "headline",
+            "max_sample": 20,
+            "metric": "pace",
+            "rows": [
+              {
+                "driver": "AAA",
+                "evidence_id": "fictional-aurora-pace-AAA",
+                "sample": 20,
+                "value_ms": 61500
+              }
+            ]
+          },
+          {
+            "id": "fictional-aurora-consistency-headline",
+            "kind": "headline",
+            "max_sample": 20,
+            "metric": "consistency",
+            "rows": [
+              {
+                "driver": "AAA",
+                "evidence_id": "fictional-aurora-consistency-AAA",
+                "sample": 20,
+                "value_ms": 300
+              }
+            ]
+          },
+          {
+            "id": "fictional-aurora-closing-headline",
+            "kind": "headline",
+            "max_sample": 20,
+            "metric": "closing",
+            "rows": [
+              {
+                "driver": "AAA",
+                "evidence_id": "fictional-aurora-closing-AAA",
+                "sample": 20,
+                "value_ms": -1200,
+                "window": 5
+              }
+            ]
+          }
+        ],
+        "sections": [
+          {
+            "fact_id": "fictional-aurora-pace-headline",
+            "text": "Lowest eligible average quick-lap pace: AAA 61500 ms. Samples: AAA 20. Lower is the smaller stored metric."
+          },
+          {
+            "fact_id": "fictional-aurora-consistency-headline",
+            "text": "Lowest eligible quick-lap standard deviation: AAA 300 ms. Samples: AAA 20. Lower is the smaller stored metric."
+          },
+          {
+            "fact_id": "fictional-aurora-closing-headline",
+            "text": "Smallest opening-to-closing delta among eligible closing rows: AAA -1200 ms. First/last 5 quick laps; total samples: AAA 20. Heuristic only, not tire degradation."
+          }
+        ],
+        "limitations": [
+          "Stored rounded quick-lap metrics, not finishing order or causal analysis.",
+          "Pace and consistency eligibility: at least half the largest sample in each metric table.",
+          "Closing is an opening-to-closing heuristic among the available top-five pace rows, not a tire or strategy model.",
+          "Quick laps do not explicitly identify safety-car periods."
+        ]
+      }
+    },
+    {
+      "case": "B02",
+      "event": "fictional-aurora",
+      "audience": "driver_comparison",
+      "focus": "consistency",
+      "status": "previewed",
+      "reason": "none",
+      "candidate": {
+        "schema_version": 1,
+        "policy_version": "raceiq-brief-v1",
+        "generation_mode": "offline_scripted_selection",
+        "model_used": false,
+        "publication_status": "not_approved_for_publication",
+        "candidate_key": "57bf67c8245c7c66463b3ff0a702ca185ad6b50ae52f1a8057c7d8b4a402b40f",
+        "provenance": {
+          "source": "independently-authored-fictional-v1",
+          "event": "fictional-aurora"
+        },
+        "event_label": "FICTIONAL fictional-aurora",
+        "selection": {
+          "audience": "driver_comparison",
+          "event": "fictional-aurora",
+          "selected_fact_ids": [
+            "fictional-aurora-consistency-pair",
+            "fictional-aurora-pace-pair",
+            "fictional-aurora-closing-pair"
+          ]
+        },
+        "facts": [
+          {
+            "id": "fictional-aurora-consistency-pair",
+            "kind": "pair",
+            "max_sample": 20,
+            "metric": "consistency",
+            "rows": [
+              {
+                "driver": "AAA",
+                "evidence_id": "fictional-aurora-consistency-AAA",
+                "sample": 20,
+                "value_ms": 300
+              },
+              {
+                "driver": "BBB",
+                "evidence_id": "fictional-aurora-consistency-BBB",
+                "sample": 20,
+                "value_ms": 450
+              }
+            ]
+          },
+          {
+            "id": "fictional-aurora-pace-pair",
+            "kind": "pair",
+            "max_sample": 20,
+            "metric": "pace",
+            "rows": [
+              {
+                "driver": "AAA",
+                "evidence_id": "fictional-aurora-pace-AAA",
+                "sample": 20,
+                "value_ms": 61500
+              },
+              {
+                "driver": "BBB",
+                "evidence_id": "fictional-aurora-pace-BBB",
+                "sample": 20,
+                "value_ms": 62200
+              }
+            ]
+          },
+          {
+            "id": "fictional-aurora-closing-pair",
+            "kind": "pair",
+            "max_sample": 20,
+            "metric": "closing",
+            "rows": [
+              {
+                "driver": "AAA",
+                "evidence_id": "fictional-aurora-closing-AAA",
+                "sample": 20,
+                "value_ms": -1200,
+                "window": 5
+              },
+              {
+                "driver": "BBB",
+                "evidence_id": "fictional-aurora-closing-BBB",
+                "sample": 20,
+                "value_ms": -250,
+                "window": 5
+              }
+            ]
+          }
+        ],
+        "sections": [
+          {
+            "fact_id": "fictional-aurora-consistency-pair",
+            "text": "Pair quick-lap standard deviation: AAA 300 ms; BBB 450 ms. Samples: AAA 20, BBB 20. Lower is the smaller stored metric."
+          },
+          {
+            "fact_id": "fictional-aurora-pace-pair",
+            "text": "Pair average quick-lap pace: AAA 61500 ms; BBB 62200 ms. Samples: AAA 20, BBB 20. Lower is the smaller stored metric."
+          },
+          {
+            "fact_id": "fictional-aurora-closing-pair",
+            "text": "Opening-to-closing comparison: AAA -1200 ms; BBB -250 ms. First/last 5 quick laps; total samples: AAA 20, BBB 20. Heuristic only, not tire degradation."
+          }
+        ],
+        "limitations": [
+          "Stored rounded quick-lap metrics, not finishing order or causal analysis.",
+          "Pace and consistency eligibility: at least half the largest sample in each metric table.",
+          "Closing is an opening-to-closing heuristic among the available top-five pace rows, not a tire or strategy model.",
+          "Quick laps do not explicitly identify safety-car periods."
+        ]
+      }
+    },
+    {
+      "case": "B03",
+      "event": "fictional-zenith",
+      "audience": "overview",
+      "focus": "closing",
+      "status": "previewed",
+      "reason": "none",
+      "candidate": {
+        "schema_version": 1,
+        "policy_version": "raceiq-brief-v1",
+        "generation_mode": "offline_scripted_selection",
+        "model_used": false,
+        "publication_status": "not_approved_for_publication",
+        "candidate_key": "00835809c3ef52e829ac153c1da1d9bbc75774087455425f02819ada009d17e5",
+        "provenance": {
+          "source": "independently-authored-fictional-v1",
+          "event": "fictional-zenith"
+        },
+        "event_label": "FICTIONAL fictional-zenith",
+        "selection": {
+          "audience": "overview",
+          "event": "fictional-zenith",
+          "selected_fact_ids": [
+            "fictional-zenith-closing-headline",
+            "fictional-zenith-pace-headline",
+            "fictional-zenith-consistency-headline"
+          ]
+        },
+        "facts": [
+          {
+            "id": "fictional-zenith-closing-headline",
+            "kind": "headline",
+            "max_sample": 20,
+            "metric": "closing",
+            "rows": [
+              {
+                "driver": "BBB",
+                "evidence_id": "fictional-zenith-closing-BBB",
+                "sample": 20,
+                "value_ms": -1800,
+                "window": 5
+              }
+            ]
+          },
+          {
+            "id": "fictional-zenith-pace-headline",
+            "kind": "headline",
+            "max_sample": 20,
+            "metric": "pace",
+            "rows": [
+              {
+                "driver": "BBB",
+                "evidence_id": "fictional-zenith-pace-BBB",
+                "sample": 20,
+                "value_ms": 90300
+              }
+            ]
+          },
+          {
+            "id": "fictional-zenith-consistency-headline",
+            "kind": "headline",
+            "max_sample": 20,
+            "metric": "consistency",
+            "rows": [
+              {
+                "driver": "BBB",
+                "evidence_id": "fictional-zenith-consistency-BBB",
+                "sample": 20,
+                "value_ms": 550
+              }
+            ]
+          }
+        ],
+        "sections": [
+          {
+            "fact_id": "fictional-zenith-closing-headline",
+            "text": "Smallest opening-to-closing delta among eligible closing rows: BBB -1800 ms. First/last 5 quick laps; total samples: BBB 20. Heuristic only, not tire degradation."
+          },
+          {
+            "fact_id": "fictional-zenith-pace-headline",
+            "text": "Lowest eligible average quick-lap pace: BBB 90300 ms. Samples: BBB 20. Lower is the smaller stored metric."
+          },
+          {
+            "fact_id": "fictional-zenith-consistency-headline",
+            "text": "Lowest eligible quick-lap standard deviation: BBB 550 ms. Samples: BBB 20. Lower is the smaller stored metric."
+          }
+        ],
+        "limitations": [
+          "Stored rounded quick-lap metrics, not finishing order or causal analysis.",
+          "Pace and consistency eligibility: at least half the largest sample in each metric table.",
+          "Closing is an opening-to-closing heuristic among the available top-five pace rows, not a tire or strategy model.",
+          "Quick laps do not explicitly identify safety-car periods."
+        ]
+      }
+    },
+    {
+      "case": "B04",
+      "event": "fictional-zenith",
+      "audience": "driver_comparison",
+      "focus": "pace",
+      "status": "denied",
+      "reason": "approval_required",
+      "candidate": null
+    }
+  ]
+}

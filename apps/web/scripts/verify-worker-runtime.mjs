@@ -106,6 +106,20 @@ async function main() {
       `status ${sitemapRes.status}, found ${urlCount} <url> entries (expected > 4 static routes)`,
     ]);
 
+    const intelligence = await textOf(`${BASE}/intelligence-preview`);
+    checks.push([
+      "fictional intelligence reference renders and is not indexed",
+      intelligence.status === 200 && intelligence.body.includes("Fictional data") &&
+        intelligence.body.includes("61.500 s") && intelligence.body.includes("Verified lab evidence") &&
+        /<meta[^>]+name="robots"[^>]+content="noindex, nofollow"/i.test(intelligence.body),
+      `status ${intelligence.status}; expected reference content and noindex/nofollow`,
+    ]);
+    checks.push([
+      "intelligence preview is absent from public discovery",
+      !sitemapRes.body.includes("/intelligence-preview") && !home.body.includes('href="/intelligence-preview"'),
+      "unexpected preview link or sitemap entry",
+    ]);
+
     // Spot-check real race routes pulled from the sitemap itself, rather
     // than hardcoding a slug that could drift from the manifest.
     const raceUrls = [...sitemapRes.body.matchAll(/<loc>[^<]*\/race\/(\d{4})\/([a-z0-9-]+)<\/loc>/g)].map((m) => [m[1], m[2]]);
