@@ -373,3 +373,15 @@ already-fixed v1.1.1 engine and were spot-checked in the browser during Phase 2 
 8. When Bryan explicitly decides to resume the Weekend Brief: create the Brevo list, sender, and
    attributes; add `BREVO_API_KEY` as a GitHub secret; and re-render `WeekendBriefForm` in a
    follow-up change. Not started -- out of scope for this phase by explicit instruction.
+
+
+### 2026-12-19 — AI Lab Phase 8B: supported web baseline (maintenance candidate)
+
+Owner authorized isolated infrastructure remediation after reviewing the fictional intelligence preview (PR #11); production release is a separate gate. This candidate is based on production main `62341a87bed0f57972d7087d48fedda23847d9bd`, not the preview branch, with no race data, UI, deployment target, Worker configuration, credentials, database, or historical provider-data changes. No model calls or additional services.
+
+- Pin Next.js 16.5.3 / React 19.3.1 / OpenNext Cloudflare 1.21.2 / Wrangler 4.176.0; preserve webpack and standalone output explicitly. Use native Next 16 flat ESLint config; remove obsolete Next eslint option.
+- Upgrade ECharts 6.1.0 + wrapper 3.1.0, Zod 4.6.7, Vitest 4.1.12, Vite 8.4.4, React plugin 5.2.0, jsdom 31.3.0, PostCSS 8.5.35 and ESLint 9.39.5. Vitest config uses explicit ESM extension. Regenerate npm lockfile; narrow build-time Terser override 5.51.4 under @node-minify/terser to patch its exact vulnerable dependency without force-downgrading adapter. Revisit override at upstream upgrade.
+- Local npm advisory audit on old lock: 36 findings (6 critical, 11 high, 19 moderate); candidate audit: 0 (including dev). Advisory database snapshot 2026-12-19, not proof of absence of vulnerabilities. Clean npm ci on local Node 24; TypeScript, ESLint and 85/85 baseline tests passed before config extension rename (rerun in CI). CI Node 22 remains authoritative. Lockfile blob verified `fc37e9c90523013f403ff77822dfba9d8659a424`.
+- CI and candidate deploy use lockfile-enforced npm ci and fail on high/critical npm audit findings. Workflow token contents-read, checkout credentials not persisted. Production deployment job refuses non-main refs even if manually dispatched. Existing main push deploy and real Worker smoke checks preserved; no deployment initiated. Existing GitHub cost guardrails remain untouched; CI is metered separately.
+
+Before merge: verify candidate CI, real OpenNext build and Worker smoke; reconcile preview PR with supported baseline and retest preview. Obtain explicit production approval; main merge automatically deploys to existing Worker and custom domain. No RADAR changes. See Bryan OS control-plane maintenance for cross-project evidence and API cost ledger.
