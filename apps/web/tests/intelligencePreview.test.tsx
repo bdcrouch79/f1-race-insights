@@ -18,13 +18,13 @@ describe("fictional intelligence preview", () => {
   });
   it("rejects modified scope, flags, order and approval", () => {
     for (const mutate of [
-      (x: typeof fixture) => { x.cases[0].event = "historical"; },
+      (x: typeof fixture) => { x.cases[0]!.event = "historical"; },
       (x: typeof fixture) => { x.model_used = true; },
-      (x: typeof fixture) => { x.cases[0].candidate!.facts.reverse(); },
-      (x: typeof fixture) => { x.cases[3].candidate = x.cases[0].candidate; },
-      (x: typeof fixture) => { x.cases[0].candidate!.facts[0].rows[0].evidence_id = "foreign"; },
+      (x: typeof fixture) => { x.cases[0]!.candidate!.facts.reverse(); },
+      (x: typeof fixture) => { x.cases[3]!.candidate = x.cases[0]!.candidate; },
+      (x: typeof fixture) => { x.cases[0]!.candidate!.facts[0]!.rows[0]!.evidence_id = "foreign"; },
     ]) {
-      const copy = structuredClone(fixture);
+      const copy = JSON.parse(JSON.stringify(fixture)) as typeof fixture;
       mutate(copy);
       expect(parseIntelligencePreview(copy)).toBeNull();
     }

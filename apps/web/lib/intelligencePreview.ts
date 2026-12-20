@@ -60,16 +60,16 @@ export function parseIntelligencePreview(input: unknown): PreviewCase[] | null {
   const parsed = bundle.safeParse(input);
   if (!parsed.success) return null;
   for (const [index, c] of parsed.data.cases.entries()) {
-    if ([c.case, c.event, c.audience, c.focus, c.status].some((v, i) => v !== EXPECTED[index][i])) return null;
+    if ([c.case, c.event, c.audience, c.focus, c.status].some((v, i) => v !== EXPECTED[index]?.[i])) return null;
     if (c.status === "denied") continue;
     const p = c.candidate;
     if (p.provenance.event !== c.event || p.selection.event !== c.event ||
         p.selection.audience !== c.audience || p.event_label !== `FICTIONAL ${c.event}` ||
-        p.facts[0].metric !== c.focus || new Set(p.facts.map(f => f.metric)).size !== 3 ||
+        p.facts[0]?.metric !== c.focus || new Set(p.facts.map(f => f.metric)).size !== 3 ||
         p.facts.filter(f => f.kind === (c.audience === "overview" ? "headline" : "pair")).length < 2) return null;
     for (const [i, f] of p.facts.entries()) {
       if (f.id !== `${c.event}-${f.metric}-${f.kind}` || p.selection.selected_fact_ids[i] !== f.id ||
-          p.sections[i].fact_id !== f.id || f.rows.length !== (f.kind === "pair" ? 2 : 1) ||
+          p.sections[i]?.fact_id !== f.id || f.rows.length !== (f.kind === "pair" ? 2 : 1) ||
           new Set(f.rows.map(r => r.driver)).size !== f.rows.length) return null;
       for (const r of f.rows) {
         if (r.evidence_id !== `${c.event}-${f.metric}-${r.driver}` ||
