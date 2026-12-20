@@ -373,3 +373,8 @@ already-fixed v1.1.1 engine and were spot-checked in the browser during Phase 2 
 8. When Bryan explicitly decides to resume the Weekend Brief: create the Brevo list, sender, and
    attributes; add `BREVO_API_KEY` as a GitHub secret; and re-render `WeekendBriefForm` in a
    follow-up change. Not started -- out of scope for this phase by explicit instruction.
+
+
+## 2026-12-19 — Phase 8A Intelligence Brief review branch (not production)
+
+Owner authorized a fictional-data preview only. Preview route `/intelligence-preview` is isolated, unlinked and noindex; three deterministic fictional references and a denied fourth case, with sample counts, evidence IDs, editorial focus, limitations, source and lab proof. No model output retained or claimed; no paid/model requests or production change. See latest `docs/DECISIONS.md` for exact lab evidence, source pin and scope. Branch implementation is not a deployed application milestone. Current production main remains the existing 20-race application until owner reviews and explicitly authorizes release. Verify CI and local Worker route, then visual review using a trusted local checkout (`cd apps/web && npm ci && npm run dev`, open `http://localhost:3000/intelligence-preview`). Do not dispatch the deployment workflow or merge until that gate. Real historical API transfer, live publication and actual model-selected artifact remain separately gated.

@@ -81,3 +81,8 @@ Potential directions to revisit with Bryan when he returns:
 - Explore an optional AI-assisted plain-language interpretation layer that cites computed evidence, never invents race metrics; only after specific authorization, data and quality checks, and spend controls.
 
 Resume by re-verifying the current site, data coverage, and growth/analytics baseline; select a small coherent feature and agree scope before building. No AI calls, paid infrastructure, deployment, data regeneration, publication or feature implementation authorized by this entry. Existing methodology and licensing guardrails remain in force.
+
+
+## 2026-12-19 — Owner-approved Phase 8A fictional preview (supersedes deferred AI exploration only)
+
+Build a bounded Intelligence Brief prototype on a feature branch with scripted fictional references and verified lab evidence. This is now authorized; production deployment and actual AI-selected/historical data use are not. See `docs/DECISIONS.md` for scope and acceptance. Next: verify tests and Worker runtime, visually review preview, then decide whether to retain a fictional showcase or establish a rights-cleared production evidence pipeline. No per-visitor model calls, no new infrastructure. All previous real race library and distribution work remains separate.
