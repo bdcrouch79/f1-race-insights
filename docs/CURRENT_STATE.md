@@ -1,6 +1,18 @@
 # RaceIQ Current State
 
-Last verified: 2026-08-27
+Last verified: 2026-12-20
+
+## 2026-12-20 — AI Lab Phase 8D: production release verified
+
+Bryan explicitly authorized release of the exact combined [PR #11](https://github.com/bdcrouch79/f1-race-insights/pull/11) candidate `96ec1b53b4499bac6076f2bc0f528763c51475ba`. Merged once to main `0636c1e8dd22cd2b00fac5a8822f3dfca6708d07`; Git tree identical to green candidate (tree `09d1ebbcc152a6377c16a29ec68445fec47f17b9`). Maintenance PR #12 automatically marked merged via the same history; no independent deployment. [Main CI 50613166106](https://github.com/bdcrouch79/f1-race-insights/actions/runs/50613166106) and [deployment 50613166037](https://github.com/bdcrouch79/f1-race-insights/actions/runs/50613166037) passed: 29 Python, 89 frontend, audit zero findings, Next 16.5.3 / OpenNext 1.21.2 build, 14 Worker checks, production custom-domain checks. Cloudflare API verified active production custom domain `raceiq.crouchdevelopment.com` attached to `raceiq-web`, version `dce2f7ee-3f1c-426e-ac89-6e7484da22ed` at 100%, deployment `ab96bd1b-9d96-4528-aadc-c5c167299e8d` (05:27 EST). Rollback reference: prior version `bfd529de-2c87-4a9d-bf9b-eb991b413315`, prior main `62341a87bed0f57972d7087d48fedda23847d9bd`; no rollback needed.
+
+Independent direct HTTPS verification after deploy (curl, not merely CI): homepage/archive/sitemap/robots/real race report/preview all HTTP 200; 20 race cards on home and archive, 24 sitemap entries, canonical real race report and content valid, preview omitted from home links/sitemap, preview has fictional notice, 61.500 s sample, verified lab evidence, noindex/nofollow. Before deploy same home/archive counts and preview 404 verified. Visual browser review of combined production UI not performed in this session; owner reviewed prior preview, and rendering/interaction/runtime checks passed. The [live preview](https://raceiq.crouchdevelopment.com/intelligence-preview) is accessible by direct URL, not private or authentication-gated; it is deterministic scripted fictional reference content plus separate aggregate lab proof, not AI-generated race reporting. No visitor inference, historical data transfer, new credentials or paid infrastructure. Brevo secret absent, sync skipped; Weekend Brief remains disconnected. No RADAR work. Cumulative lab estimate 102 requests / $0.02645225, no additional model calls; normal GitHub CI compute separately metered; existing budget controls unchanged.
+
+**Current next gate:** owner can review live preview; propose a truthful Crouch Development proof-of-capability showcase separately before linking/promoting it. Real historical-data rights, actual model-selected artifact retention, production inference, public AI race narrative, and marketing campaign remain separately gated. Existing RaceIQ beta lifecycle, production infrastructure, curated race data and no database unchanged. Phase 8A–8C review notes below are historical and their release-approval gate is superseded by this release; those restrictions on future model/data use remain in force.
+
+---
+
+## Earlier implementation history (historical)
 
 ## Implemented
 
