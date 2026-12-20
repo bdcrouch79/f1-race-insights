@@ -6,6 +6,8 @@ import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { SampleDataBanner } from "@/components/SampleDataBanner";
 import { ShareBar } from "@/components/ShareBar";
 import { TeamSwatch } from "@/components/TeamSwatch";
+import { RaceComparison } from "@/components/RaceComparison";
+import { buildComparisonCatalog } from "@/lib/raceComparison";
 import { WhatDecidedTheRace } from "@/components/WhatDecidedTheRace";
 import { ChartCard } from "@/components/ChartCard";
 import { ConsistencyChart } from "@/components/charts/ConsistencyChart";
@@ -150,6 +152,8 @@ export default async function RaceReportPage({ params }: PageProps) {
       </header>
 
       <WhatDecidedTheRace analysis={analysis} drivers={driverInfo} />
+
+      {!isSample && <RaceComparison key={`${year}:${event}`} catalog={buildComparisonCatalog(analysis)} />}
 
       <section aria-labelledby="riq-evidence-charts" className="flex flex-col gap-8">
         <h2 id="riq-evidence-charts" className="font-display text-2xl tracking-wide text-riq-white">

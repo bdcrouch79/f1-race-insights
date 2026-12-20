@@ -129,6 +129,12 @@ async function main() {
       const report = await textOf(`${BASE}/race/${year}/${slug}`);
       checks.push([`race report /race/${year}/${slug} responds 200 with real content`, report.status === 200 && report.body.includes("What Decided The Race"), `status ${report.status}`]);
 
+      checks.push([`head-to-head evidence /race/${year}/${slug} renders`,
+        report.status === 200 && report.body.includes("Race Intelligence · Head to Head") &&
+          report.body.includes("Who had faster average pace?") && report.body.includes("Evidence source") &&
+          report.body.includes("No AI-generated conclusions"),
+        `status ${report.status}; expected deterministic comparison controls and limitations`]);
+
       const ogRes = await fetch(`${BASE}/race/${year}/${slug}/opengraph-image`);
       checks.push([`OG image for /race/${year}/${slug} responds 200`, ogRes.status === 200, `status ${ogRes.status}`]);
     }
