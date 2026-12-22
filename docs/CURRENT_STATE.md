@@ -2,6 +2,10 @@
 
 Last verified: 2026-12-20
 
+## 2026-12-21 — GSC P2 self-canonical candidate
+
+The public 24-URL sitemap is intentionally the four static showcase pages plus 20 real report pages. Previously /, /archive, /about and /methodology did not declare canonicals and static child pages inherited the home Open Graph URL. Add page-level self canonicals for all four and matching child OG/Twitter metadata; existing dynamic real-report metadata is preserved. Extend the real workerd regression suite to inspect each actual sitemap URL for 200, unique canonical, matching OG URL and no noindex, while checking fictional demo/Intelligence Brief remain noindex and absent. No page/content/data coverage, analysis engine, dependencies, marketing CTA, provider configuration or email changes. Current Worker `raceiq-web` domain mapping and 100% version `9ad45551-3497-4175-ae77-09554881df73` (deployment `e0228f5c-6939-4bd7-80eb-25577b2f8b36`) reverified; ASSETS only. Candidate awaits PR CI real Worker runtime, deliberate main deployment and direct production smoke before CD parent GSC sitemap submission; no new standalone property needed. See [Bryan OS GSC plan](https://github.com/bdcrouch79/bdc-os/blob/main/docs/GSC_RECONCILIATION.md).
+
 ## 2026-12-20 — Crouch Development M3b independent product review
 
 Current main before this documentation change: `444025962bdd4cb82b1073fab8bb145734f622b3` (PR #15 production evidence). Provider read-only confirmation: enabled production custom domain attached to `raceiq-web`; deployment `e0228f5c-6939-4bd7-80eb-25577b2f8b36`, version `9ad45551-3497-4175-ae77-09554881df73` serves 100%. Settings list only ASSETS binding (no Brevo or AI binding), no database; no new resources or spend. Source package pins and deployment path unchanged from Phase 9A; prior exact-release CI (29 Python, 96 frontend, 17 Worker checks, zero npm audit findings at that time) remains evidence, not a fresh vulnerability certification.

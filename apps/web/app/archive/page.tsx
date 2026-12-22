@@ -4,10 +4,21 @@ import { RaceLibrary } from "@/components/RaceLibrary";
 import { buildLibraryEntries } from "@/lib/raceLibraryData";
 import { LAP_TIMING_MIN_SEASON } from "@/lib/availability";
 
+const title = "Legendary Race Library";
+const description = "Every RaceIQ race intelligence report generated so far, filterable by season, category, driver, and featured status.";
+
 export const metadata: Metadata = {
-  title: "Legendary Race Library",
-  description:
-    "Every RaceIQ race intelligence report generated so far, filterable by season, category, driver, and featured status.",
+  title,
+  description,
+  alternates: { canonical: "/archive" },
+  openGraph: {
+    type: "website",
+    siteName: "RaceIQ",
+    title: `${title} — RaceIQ`,
+    description,
+    url: "/archive",
+  },
+  twitter: { card: "summary_large_image", title: `${title} — RaceIQ`, description },
 };
 
 export default function ArchivePage() {

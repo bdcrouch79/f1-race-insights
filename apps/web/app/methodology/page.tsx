@@ -3,9 +3,21 @@ import type { Metadata } from "next";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { LAP_TIMING_MIN_SEASON, SCHEDULE_MIN_SEASON } from "@/lib/availability";
 
+const title = "Methodology";
+const description = "How RaceIQ loads race data, defines a quick lap, and calculates pace, consistency, and degradation.";
+
 export const metadata: Metadata = {
-  title: "Methodology",
-  description: "How RaceIQ loads race data, defines a quick lap, and calculates pace, consistency, and degradation.",
+  title,
+  description,
+  alternates: { canonical: "/methodology" },
+  openGraph: {
+    type: "website",
+    siteName: "RaceIQ",
+    title: `${title} — RaceIQ`,
+    description,
+    url: "/methodology",
+  },
+  twitter: { card: "summary_large_image", title: `${title} — RaceIQ`, description },
 };
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
