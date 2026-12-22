@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
+
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { FeaturedRaceSpotlight } from "@/components/FeaturedRaceSpotlight";
 import { Hero } from "@/components/Hero";
 import { RaceLibrary } from "@/components/RaceLibrary";
 import { buildLibraryEntries } from "@/lib/raceLibraryData";
 import { pickFeaturedRace } from "@/lib/raceInsight";
+
+// Only the home page declares the root canonical; child routes own their URLs.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   const entries = buildLibraryEntries();

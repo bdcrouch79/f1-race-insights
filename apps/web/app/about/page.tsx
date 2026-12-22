@@ -2,10 +2,21 @@ import type { Metadata } from "next";
 
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 
+const title = "About";
+const description = "What RaceIQ is, why Crouch Development built it, and how it applies to any business sitting on unused data.";
+
 export const metadata: Metadata = {
-  title: "About",
-  description:
-    "What RaceIQ is, why Crouch Development built it, and how it applies to any business sitting on unused data.",
+  title,
+  description,
+  alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    siteName: "RaceIQ",
+    title: `${title} — RaceIQ`,
+    description,
+    url: "/about",
+  },
+  twitter: { card: "summary_large_image", title: `${title} — RaceIQ`, description },
 };
 
 export default function AboutPage() {

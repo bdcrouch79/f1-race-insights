@@ -106,6 +106,36 @@ async function main() {
       `status ${sitemapRes.status}, found ${urlCount} <url> entries (expected > 4 static routes)`,
     ]);
 
+    // Verify every declared search destination on the actual Worker runtime.
+    const canonicalOrigin = "https://raceiq.crouchdevelopment.com";
+    const sitemapLocations = [...sitemapRes.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    const normalizeUrl = (value) => value.replace(/\/$/, "");
+    const tags = (html, tag) => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>`, "gi"))].map((m) => m[0]);
+    const attr = (tag, name) => tag.match(new RegExp(`\\b${name}="([^"]*)"`, "i"))?.[1];
+    checks.push(["sitemap has unique public-origin locations",
+      sitemapLocations.length === urlCount && new Set(sitemapLocations).size === urlCount &&
+        sitemapLocations.every((url) => new URL(url).origin === canonicalOrigin),
+      `${sitemapLocations.length} locations; expected unique canonical host`]);
+    for (const url of sitemapLocations) {
+      const path = new URL(url).pathname;
+      const response = path === "/" ? home : path === "/archive" ? archive : await textOf(BASE + path);
+      const canonicals = tags(response.body, "link").filter((tag) => attr(tag, "rel") === "canonical").map((tag) => attr(tag, "href"));
+      const ogUrls = tags(response.body, "meta").filter((tag) => attr(tag, "property") === "og:url").map((tag) => attr(tag, "content"));
+      const robots = tags(response.body, "meta").filter((tag) => ["robots", "googlebot"].includes(attr(tag, "name"))).map((tag) => attr(tag, "content"));
+      checks.push([`sitemap URL ${path} is indexable with exact canonical and Open Graph URL`,
+        response.status === 200 && canonicals.length === 1 && ogUrls.length === 1 &&
+          normalizeUrl(canonicals[0] ?? "") === normalizeUrl(url) &&
+          normalizeUrl(ogUrls[0] ?? "") === normalizeUrl(url) &&
+          !robots.some((value) => /noindex/i.test(value ?? "")),
+        `status ${response.status}; canonical=${canonicals.join(",")}; og=${ogUrls.join(",")}; robots=${robots.join(",")}`]);
+    }
+    const demoPath = "/race/2026/raceiq-demo-grand-prix";
+    const demo = await textOf(BASE + demoPath);
+    checks.push(["demo fixture stays noindex and outside sitemap",
+      demo.status === 200 && /<meta[^>]+name="robots"[^>]+content="noindex/i.test(demo.body) &&
+        !sitemapLocations.some((url) => new URL(url).pathname === demoPath),
+      `status ${demo.status}; expected noindex and no sitemap entry`]);
+
     const intelligence = await textOf(`${BASE}/intelligence-preview`);
     checks.push([
       "fictional intelligence reference renders and is not indexed",
