@@ -16,15 +16,16 @@ const charts = [
 ];
 
 function luminance(hex: string) {
-  const channels = [1, 3, 5].map((index) => {
+  const channel = (index: number) => {
     const srgb = Number.parseInt(hex.slice(index, index + 2), 16) / 255;
     return srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
-  });
-  return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+  };
+  return channel(1) * 0.2126 + channel(3) * 0.7152 + channel(5) * 0.0722;
 }
 function contrast(a: string, b: string) {
-  const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (high + 0.05) / (low + 0.05);
+  const first = luminance(a);
+  const second = luminance(b);
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 }
 
 describe("chart and action accessibility", () => {
@@ -39,8 +40,13 @@ describe("chart and action accessibility", () => {
 
   it("keeps normal and hover action text and featured badge at WCAG AA contrast", () => {
     const colors = config.theme?.extend?.colors as Record<string, string>;
-    expect(contrast(colors["riq-white"], colors["riq-red-action"])).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(colors["riq-white"], colors["riq-red-action-hover"])).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(colors["riq-red-text"], colors["riq-panel"])).toBeGreaterThanOrEqual(4.5);
+    const color = (name: string) => {
+      const value = colors[name];
+      if (!value || !/^#[0-9A-Fa-f]{6}$/.test(value)) throw new Error(`Missing or invalid color token: ${name}`);
+      return value;
+    };
+    expect(contrast(color("riq-white"), color("riq-red-action"))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(color("riq-white"), color("riq-red-action-hover"))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(color("riq-red-text"), color("riq-panel"))).toBeGreaterThanOrEqual(4.5);
   });
 });
