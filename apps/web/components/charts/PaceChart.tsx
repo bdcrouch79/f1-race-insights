@@ -83,6 +83,7 @@ export function PaceChart({ pace, drivers }: { pace: PaceRankingRow[]; drivers: 
     <ReactECharts
       option={option}
       style={{ height: Math.max(220, rows.length * 34) }}
+      role="img"
       aria-label="Average race pace by driver"
     />
   );

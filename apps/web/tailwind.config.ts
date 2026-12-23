@@ -10,6 +10,11 @@ const config: Config = {
         "riq-graphite": "#12151A",
         "riq-panel": "#1A1E24",
         "riq-red": "#FF2B2B",
+        // Keep the bright brand accent for graphics; use separate tones
+        // for normal-size text and white-on-red interactive controls.
+        "riq-red-text": "#FF6464",
+        "riq-red-action": "#C91E1E",
+        "riq-red-action-hover": "#B21D1D",
         "riq-orange": "#FF6B00",
         "riq-cyan": "#30D5FF",
         "riq-white": "#F4F6F8",

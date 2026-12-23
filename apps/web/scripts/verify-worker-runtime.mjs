@@ -112,6 +112,17 @@ async function main() {
     const normalizeUrl = (value) => value.replace(/\/$/, "");
     const tags = (html, tag) => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>`, "gi"))].map((m) => m[0]);
     const attr = (tag, name) => tag.match(new RegExp(`\\b${name}="([^"]*)"`, "i"))?.[1];
+    const imageChartNames = (html) => tags(html, "div").filter((tag) =>
+      attr(tag, "role") === "img" && (attr(tag, "class") ?? "").includes("echarts-for-react")
+    ).map((tag) => attr(tag, "aria-label"));
+    const homeActions = tags(home.body, "a").filter((tag) =>
+      (attr(tag, "class") ?? "").split(" ").includes("bg-riq-red-action") &&
+      (attr(tag, "class") ?? "").split(" ").includes("hover:bg-riq-red-action-hover")
+    );
+    checks.push(["homepage primary and feature actions have accessible contrast tokens",
+      homeActions.length === 2 && home.body.includes("text-riq-red-text"), `found ${homeActions.length} accessible red action links`]);
+    checks.push(["homepage spotlight chart has an explicit image role and accessible name",
+      imageChartNames(home.body).includes("Average race pace by driver"), "named pace chart not found"]);
     checks.push(["sitemap has unique public-origin locations",
       sitemapLocations.length === urlCount && new Set(sitemapLocations).size === urlCount &&
         sitemapLocations.every((url) => new URL(url).origin === canonicalOrigin),
@@ -164,6 +175,12 @@ async function main() {
           report.body.includes("Who had faster average pace?") && report.body.includes("Evidence source") &&
           report.body.includes("No AI-generated conclusions"),
         `status ${report.status}; expected deterministic comparison controls and limitations`]);
+
+      const expectedCharts = ["Average race pace by driver", "Driver consistency (lap-time standard deviation)",
+        "Lap-by-lap pace for the top drivers by average pace", "Opening versus closing average pace delta by driver"];
+      const chartNames = imageChartNames(report.body);
+      checks.push([`named chart roles /race/${year}/${slug}`,
+        expectedCharts.every((label) => chartNames.includes(label)), `found ${chartNames.length} named chart roles`]);
 
       const ogRes = await fetch(`${BASE}/race/${year}/${slug}/opengraph-image`);
       checks.push([`OG image for /race/${year}/${slug} responds 200`, ogRes.status === 200, `status ${ogRes.status}`]);

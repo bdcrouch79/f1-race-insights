@@ -87,6 +87,7 @@ export function DegradationChart({ degradation, drivers }: { degradation: Degrad
     <ReactECharts
       option={option}
       style={{ height: Math.max(220, rows.length * 34) }}
+      role="img"
       aria-label="Opening versus closing average pace delta by driver"
     />
   );

@@ -11,7 +11,9 @@ describe("Hero", () => {
 
     expect(screen.getByText("The finishing order tells you who won.")).toBeTruthy();
     expect(screen.getByText("RaceIQ shows you how the race was won.")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Explore Race Intelligence" })).toBeTruthy();
+    const action = screen.getByRole("link", { name: "Explore Race Intelligence" });
+    expect(action.className).toContain("bg-riq-red-action ");
+    expect(action.className).toContain("hover:bg-riq-red-action-hover");
     // No language implying arbitrary/on-demand generation.
     expect(screen.queryByText(/generate/i)).toBeNull();
     expect(screen.queryByText(/analyze a race/i)).toBeNull();
