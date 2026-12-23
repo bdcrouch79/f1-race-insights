@@ -80,6 +80,7 @@ export function LapEvolutionChart({ lapTrends, drivers }: { lapTrends: LapTrendS
     <ReactECharts
       option={option}
       style={{ height: 380 }}
+      role="img"
       aria-label="Lap-by-lap pace for the top drivers by average pace"
     />
   );

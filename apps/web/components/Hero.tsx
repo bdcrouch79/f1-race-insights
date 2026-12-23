@@ -9,7 +9,7 @@ export function Hero({ raceCount, seasonRange }: { raceCount: number; seasonRang
           Motorsport Intelligence
         </p>
         <div className="riq-fade-up max-w-2xl rounded-md border border-riq-red/60 bg-riq-red/10 px-5 py-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-riq-red sm:text-sm">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-riq-red-text sm:text-sm">
             Experimental Data Lab
           </p>
           <p className="mt-2 text-sm leading-6 text-riq-gray sm:text-base">
@@ -30,7 +30,7 @@ export function Hero({ raceCount, seasonRange }: { raceCount: number; seasonRang
         <div className="riq-fade-up flex flex-wrap items-center gap-4">
           <a
             href="#library"
-            className="rounded-md bg-riq-red px-7 py-3.5 text-sm font-medium text-riq-white transition-opacity hover:opacity-90 sm:text-base"
+            className="rounded-md bg-riq-red-action px-7 py-3.5 text-sm font-medium text-riq-white transition-colors hover:bg-riq-red-action-hover sm:text-base"
           >
             Explore Race Intelligence
           </a>

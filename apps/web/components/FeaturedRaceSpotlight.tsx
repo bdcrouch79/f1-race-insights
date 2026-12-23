@@ -54,7 +54,7 @@ export function FeaturedRaceSpotlight({ entry }: { entry: LibraryRaceEntry }) {
       <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
         <div className="flex max-w-xl flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-riq-red/40 px-2.5 py-1 text-[10px] uppercase tracking-wide text-riq-red">
+            <span className="rounded-full border border-riq-red/40 px-2.5 py-1 text-[10px] uppercase tracking-wide text-riq-red-text">
               Featured Race
             </span>
             {entry.category ? (
@@ -95,7 +95,7 @@ export function FeaturedRaceSpotlight({ entry }: { entry: LibraryRaceEntry }) {
 
           <Link
             href={`/race/${year}/${eventSlug}`}
-            className="mt-2 inline-block w-fit rounded-md bg-riq-red px-6 py-3 text-sm font-medium text-riq-white transition-opacity hover:opacity-90"
+            className="mt-2 inline-block w-fit rounded-md bg-riq-red-action px-6 py-3 text-sm font-medium text-riq-white transition-colors hover:bg-riq-red-action-hover"
           >
             View Full Report
           </Link>

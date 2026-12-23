@@ -71,6 +71,7 @@ export function ConsistencyChart({ consistency, drivers }: { consistency: Consis
     <ReactECharts
       option={option}
       style={{ height: Math.max(220, rows.length * 34) }}
+      role="img"
       aria-label="Driver consistency (lap-time standard deviation)"
     />
   );
